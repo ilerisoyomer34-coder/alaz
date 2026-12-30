@@ -1,0 +1,33 @@
+// ALAZ oyun listesi. Yeni oyun eklemek için bir blok kopyala, kapağını kapak/ klasörüne koy.
+// buyuk: true olan oyun ana sayfada büyük kutuda görünür.
+const GH = 'https://ilerisoyomer34-coder.github.io/';
+window.OYUNLAR = [
+  { id: 'sancak', ad: 'Sancak: Yeniçeri Savaşları', tur: 'Savaş', buyuk: true, telefon: true, cevrimici: true, adres: GH + 'sancak/',
+    ozet: 'Kale kuşat, meydan savaşına gir, atına atla. Yeniçerilerin yanında dev ordularla savaş.' },
+  { id: 'son-palet', ad: 'Son Palet', tur: 'Savaş', telefon: true, cevrimici: true, adres: GH + 'son-palet/',
+    ozet: 'Tankını seç, üç bölgeyi tut. Zırhın zayıf yerini bulan kazanır.' },
+  { id: 'deli-duello', ad: 'Deli Düello', tur: 'Dövüş', telefon: true, cevrimici: true, adres: GH + 'deli-duello/',
+    ozet: 'Çelik Kafa, Psikopat Sirkçi, Yeniçeri ve Mithril Şövalye aynı arenada. Savaşçını seç.' },
+  { id: 'viraj', ad: 'VİRAJ', tur: 'Yarış', buyuk: true, telefon: true, adres: GH + 'viraj-yaris/',
+    ozet: 'Açık dünyada serbest sür ya da piste çık. Üç harita, on altı araba, gerçek vites.' },
+  { id: 'son-vurus', ad: 'Son Vuruş', tur: 'Spor', telefon: true, adres: GH + 'son-vurus/',
+    ozet: 'Penaltı serisi, kupa ve pası parmağınla çizdiğin 50 bölümlük kariyer.' },
+  { id: 'hexgl', ad: 'HexGL', tur: 'Yarış', buyuk: true, telefon: true, adres: 'oyunlar/hexgl/index.html',
+    ozet: 'Uzay aracıyla nefes kesen hızda üç tur. Duvara değersen yavaşlarsın.',
+    tuslar: [['↑', 'gaz'], ['← →', 'dön'], ['A D', 'hava freni']],
+    yapan: 'Thibaut Despoulain (BKcore)', kaynak: 'https://github.com/BKcore/HexGL', lisans: 'MIT', not: 'Menü İngilizce. Telefonda önce Controls yazısına dokunup Touch seç.' },
+  { id: 'iron-dawn', ad: 'Iron Dawn', tur: 'Savaş', telefon: true, cevrimici: true, adres: GH + 'call-of-duty/',
+    ozet: 'Kızılkum Vadisi’nde on görevlik operasyon. Tek başına ya da oda koduyla arkadaşınla.' },
+  { id: 'tactical-strike', ad: 'Tactical Strike', tur: 'Savaş', telefon: true, adres: GH + 'BlackOps/',
+    ozet: 'Raunt raunt taktik savaş: 12 harita, 6 mod, botlara karşı bomba kurma ve imha.' },
+  { id: 'celik-hat', ad: 'Çelik Hat', tur: 'Savaş', telefon: true, cevrimici: true, adres: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/',
+    ozet: 'İnönü’den bugüne cepheler. Siperini koru, sonu gelmeyen dalgalara dayan.', yapan: 'tarikkeremoz', kaynak: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/' },
+  { id: 'sketchbook', ad: 'Sketchbook', tur: 'Serbest dolaşma', telefon: false, adres: 'oyunlar/sketchbook/index.html',
+    ozet: 'Kocaman bir oyun alanı. Arabaya, uçağa ya da helikoptere bin, rampalardan uç.',
+    tuslar: [['W A S D', 'hareket'], ['Shift', 'koş'], ['Boşluk', 'zıpla'], ['F', 'araca bin']],
+    yapan: 'swift502', kaynak: 'https://github.com/swift502/Sketchbook', lisans: 'MIT', not: 'Menü İngilizce.' },
+  { id: 'astray', ad: 'Astray', tur: 'Labirent', telefon: false, adres: 'oyunlar/astray/index.html',
+    ozet: 'Topu karanlık labirentten çıkar. Her bölümde labirent büyür.',
+    tuslar: [['← ↑ ↓ →', 'topu yuvarla'], ['I', 'yardım']],
+    yapan: 'wwwtyro', kaynak: 'https://github.com/wwwtyro/Astray', lisans: 'Kamu malı (Unlicense)' },
+];
