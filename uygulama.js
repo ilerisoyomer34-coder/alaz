@@ -36,13 +36,13 @@ function evCiz() {
 function oyunCiz(o) {
   document.title = o.ad + ' | ALAZ';
   const fav = oku('fav').includes(o.id);
-  const kunye = [o.tur, o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir', o.cevrimici && 'Arkadaşla oynanır'].filter(Boolean).join(' · ');
+  const kunye = [o.tur, o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir', o.cevrimici && 'Arkadaşla oynanır', o.dis && 'Yeni sekmede açılır'].filter(Boolean).join(' · ');
   const benzer = [...OYUNLAR.filter(x => x !== o && x.tur === o.tur), ...OYUNLAR.filter(x => x !== o && x.tur !== o.tur)].slice(0, 8);
   ana.innerHTML = `<article class="oyun">
-    <div class="sahne"><button class="perde" aria-label="${kac(o.ad)} oyna"><img src="kapak/${o.id}.webp" alt=""><b>${simge.oyna}Oyna</b></button><button class="cik" aria-label="Tam ekrandan çık">${simge.kapat}</button></div>
+    <div class="sahne">${o.dis ? `<a class="perde" href="${o.adres}" target="_blank" rel="noopener"` : '<button class="perde"'} aria-label="${kac(o.ad)} oyna"><img src="kapak/${o.id}.webp" alt=""><b>${simge.oyna}Oyna</b>${o.dis ? '</a>' : '</button>'}<button class="cik" aria-label="Tam ekrandan çık">${simge.kapat}</button></div>
     <div class="cubuk"><h1>${kac(o.ad)}</h1>
       <button class="dugme fav" aria-pressed="${fav}">${simge.yildiz}<span>${fav ? 'Favorilerde' : 'Favorilere ekle'}</span></button>
-      <button class="dugme tamEkran">${simge.tam}Tam ekran</button></div>
+      ${o.dis ? '' : `<button class="dugme tamEkran">${simge.tam}Tam ekran</button>`}</div>
     <div class="bilgi"><p>${kac(o.ozet)}</p>
       ${o.tuslar ? `<div class="tuslar">${o.tuslar.map(([t, a]) => `<span><kbd>${kac(t)}</kbd>${kac(a)}</span>`).join('')}</div>` : ''}
       ${o.not ? `<p>${kac(o.not)}</p>` : ''}
@@ -50,6 +50,7 @@ function oyunCiz(o) {
   </article>${serit('Bunları da dene', benzer.map(x => x.id))}`;
   const sahne = ana.querySelector('.sahne');
 
+  const sonaYaz = () => yaz('son', [o.id, ...oku('son').filter(i => i !== o.id)].slice(0, 10));
   const baslat = () => {
     if (sahne.querySelector('iframe')) return;
     const f = document.createElement('iframe');
@@ -57,7 +58,7 @@ function oyunCiz(o) {
     f.allow = 'fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-write; screen-wake-lock';
     f.onload = () => f.focus();
     sahne.querySelector('.perde').remove(); sahne.prepend(f);
-    yaz('son', [o.id, ...oku('son').filter(i => i !== o.id)].slice(0, 10));
+    sonaYaz();
   };
   const tamAc = () => {
     baslat();
@@ -65,9 +66,9 @@ function oyunCiz(o) {
     const yedek = () => { sahne.classList.add('tam'); document.body.classList.add('kilit'); };
     if (sahne.requestFullscreen) sahne.requestFullscreen().then(() => sahne.querySelector('iframe').focus(), yedek); else yedek();
   };
-  sahne.querySelector('.perde').onclick = () => matchMedia('(pointer: coarse)').matches ? tamAc() : baslat();
+  sahne.querySelector('.perde').onclick = o.dis ? sonaYaz : () => matchMedia('(pointer: coarse)').matches ? tamAc() : baslat();
   sahne.querySelector('.cik').onclick = tamKapat;
-  ana.querySelector('.tamEkran').onclick = tamAc;
+  if (!o.dis) ana.querySelector('.tamEkran').onclick = tamAc;
   ana.querySelector('.fav').onclick = e => {
     const l = oku('fav'), var_ = l.includes(o.id);
     yaz('fav', var_ ? l.filter(i => i !== o.id) : [o.id, ...l]);

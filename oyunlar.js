@@ -1,4 +1,5 @@
 // ALAZ oyun listesi. Yeni oyun eklemek için bir blok kopyala, kapağını kapak/ klasörüne koy.
+// dis: true olan oyun siteye gömülemez, yeni sekmede açılır.
 // buyuk: true olan oyun ana sayfada büyük kutuda görünür.
 const GH = 'https://ilerisoyomer34-coder.github.io/';
 window.OYUNLAR = [
@@ -22,6 +23,14 @@ window.OYUNLAR = [
     ozet: 'Raunt raunt taktik savaş: 12 harita, 6 mod, botlara karşı bomba kurma ve imha.' },
   { id: 'celik-hat', ad: 'Çelik Hat', tur: 'Savaş', telefon: true, cevrimici: true, adres: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/',
     ozet: 'İnönü’den bugüne cepheler. Siperini koru, sonu gelmeyen dalgalara dayan.', yapan: 'tarikkeremoz', kaynak: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/' },
+  { id: 'supertuxkart', ad: 'SuperTuxKart', tur: 'Yarış', buyuk: true, telefon: false, dis: true, adres: 'https://supertuxkart.pages.dev/',
+    ozet: 'Renkli karting yarışı: hediye kutularını topla, muzlardan kaç, onlarca pistte birinciliği kap.',
+    tuslar: [['↑ ↓', 'gaz ve fren'], ['← →', 'dön'], ['Boşluk', 'eşya at'], ['N', 'turbo']],
+    yapan: 'SuperTuxKart ekibi, tarayıcı sürümü: ading2210', kaynak: 'https://github.com/ading2210/stk-code/tree/wasm', lisans: 'GPL-3.0', not: 'İlk açılışta en az 120 MB iner, bilgisayarda oyna. Açılan sayfada Start Game düğmesine bas.' },
+  { id: 'xonotic', ad: 'Xonotic', tur: 'Savaş', telefon: false, dis: true, adres: 'https://dpgame.xonotic.workers.dev/',
+    ozet: 'Çok hızlı bilim kurgu arenası. Zıpla, uç, botlara karşı savaş.',
+    tuslar: [['W A S D', 'hareket'], ['Fare', 'nişan ve ateş'], ['Boşluk', 'zıpla']],
+    yapan: 'Team Xonotic (tarayıcı sürümü gayriresmî)', kaynak: 'https://xonotic.org/', lisans: 'GPL-3.0', not: 'Büyük bir oyun, ilk açılışta yüzlerce MB inebilir. Bilgisayarda oyna.' },
   { id: 'sketchbook', ad: 'Sketchbook', tur: 'Serbest dolaşma', telefon: false, adres: 'oyunlar/sketchbook/index.html',
     ozet: 'Kocaman bir oyun alanı. Arabaya, uçağa ya da helikoptere bin, rampalardan uç.',
     tuslar: [['W A S D', 'hareket'], ['Shift', 'koş'], ['Boşluk', 'zıpla'], ['F', 'araca bin']],
