@@ -36,7 +36,7 @@ function evCiz() {
 function oyunCiz(o) {
   document.title = o.ad + ' | Alaz Oyun Sitesi';
   const fav = oku('fav').includes(o.id);
-  const kunye = [o.tur, o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir', o.cevrimici && 'Arkadaşla oynanır', o.dis && 'Yeni sekmede açılır'].filter(Boolean).join(' · ');
+  const kunye = [o.tur, o.cihaz || (o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir'), o.cevrimici && 'Arkadaşla oynanır', o.dis && 'Yeni sekmede açılır'].filter(Boolean).join(' · ');
   const benzer = [...OYUNLAR.filter(x => x !== o && x.tur === o.tur), ...OYUNLAR.filter(x => x !== o && x.tur !== o.tur)].slice(0, 8);
   ana.innerHTML = `<article class="oyun">
     <div class="sahne">${o.dis ? `<a class="perde" href="${o.adres}" target="_blank" rel="noopener"` : '<button class="perde"'} aria-label="${kac(o.ad)} oyna"><img src="kapak/${o.id}.webp" alt=""><b>${simge.oyna}Oyna</b>${o.dis ? '</a>' : '</button>'}<button class="cik" aria-label="Tam ekrandan çık">${simge.kapat}</button></div>
