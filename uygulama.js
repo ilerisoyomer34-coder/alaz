@@ -13,41 +13,39 @@ const simge = {
   yildiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.900z"/></svg>',
   tam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   oyna: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>',
-  indir: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
   kapat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 };
 let tur = 'Hepsi';
 
-const kutu = (o, buyuk) => `<a class="kutu${buyuk ? ' buyuk' : ''}" href="#/oyun/${o.id}"><img src="kapak/${o.id}.webp" alt="" width="960" height="600">${o.indir ? '<em>İndir</em>' : ''}<span>${kac(o.ad)}</span></a>`;
+const kutu = (o, buyuk) => `<a class="kutu${buyuk ? ' buyuk' : ''}" ${o.dis ? `href="${o.adres}" data-dis="${o.id}"` : `href="#/oyun/${o.id}"`}><img src="kapak/${o.id}.webp" alt="" width="960" height="600">${o.dis ? '<em>Kendi sitesinde</em>' : ''}<span>${kac(o.ad)}</span></a>`;
 const serit = (baslik, idler) => idler.length ? `<h2>${baslik}</h2><div class="serit">${idler.map(i => kutu(bul(i))).join('')}</div>` : '';
 
 function evCiz() {
   document.title = 'Alaz Oyun Sitesi | Ücretsiz 3B oyunlar';
   const q = kucuk(ara.value.trim());
-  const turler = ['Hepsi', ...new Set(OYUNLAR.map(o => o.tur)), 'Telefonda oyna', 'Arkadaşla oyna', 'Bilgisayara indir'];
+  const turler = ['Hepsi', ...new Set(OYUNLAR.map(o => o.tur)), 'Telefonda oyna', 'Arkadaşla oyna'];
   const liste = OYUNLAR.filter(o => q ? kucuk(o.ad + ' ' + o.tur + ' ' + o.ozet).includes(q)
-    : (tur === 'Hepsi' && !o.indir) || o.tur === tur || (tur === 'Bilgisayara indir' && o.indir) || (tur === 'Telefonda oyna' && o.telefon) || (tur === 'Arkadaşla oyna' && o.cevrimici));
+    : tur === 'Hepsi' || o.tur === tur || (tur === 'Telefonda oyna' && o.telefon) || (tur === 'Arkadaşla oyna' && o.cevrimici));
   const hepsi = !q && tur === 'Hepsi';
   ana.innerHTML = `<h1 class="gizli">Alaz Oyun Sitesi: ücretsiz 3B oyunlar</h1><nav class="turler" aria-label="Kategoriler">${turler.map(t => `<button class="tur" data-tur="${t}" aria-pressed="${!q && t === tur}">${t}</button>`).join('')}</nav>`
     + (liste.length ? `<div class="izgara">${liste.map(o => kutu(o, hepsi && o.buyuk)).join('')}</div>`
       : `<div class="bos"><p>“${kac(ara.value.trim())}” için oyun bulunamadı.</p><button class="dugme" data-temizle>Bütün oyunları göster</button></div>`)
-    + (hepsi ? serit('Son oynadıkların', oku('son')) + serit('Favorilerin', oku('fav')) + serit('Bilgisayara indirilen oyunlar', OYUNLAR.filter(o => o.indir).map(o => o.id)) : '');
+    + (hepsi ? serit('Son oynadıkların', oku('son')) + serit('Favorilerin', oku('fav')) : '');
 }
 
 function oyunCiz(o) {
   document.title = o.ad + ' | Alaz Oyun Sitesi';
   const fav = oku('fav').includes(o.id);
-  const dis = o.dis || o.indir, dugme = o.indir ? 'İndir' : 'Oyna';
-  const kunye = [o.tur, o.cihaz ? o.cihaz : o.indir ? 'Windows, Mac ve Linux' : (o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir'), o.cevrimici && 'Arkadaşla oynanır', dis && (o.indir ? 'Resmî sitesinden indirilir' : 'Yeni sekmede açılır')].filter(Boolean).join(' · ');
+  const dis = o.dis;
+  const kunye = [o.tur, o.cihaz || (o.telefon ? 'Telefon ve bilgisayar' : 'Klavye gerekir'), o.cevrimici && 'Arkadaşla oynanır', dis && 'Kendi sitesinde açılır'].filter(Boolean).join(' · ');
   const benzer = [...OYUNLAR.filter(x => x !== o && x.tur === o.tur), ...OYUNLAR.filter(x => x !== o && x.tur !== o.tur)].slice(0, 8);
   ana.innerHTML = `<article class="oyun">
-    <div class="sahne">${dis ? `<a class="perde" href="${o.adres}" target="_blank" rel="noopener"` : '<button class="perde"'} aria-label="${kac(o.ad)}: ${dugme}"><img src="kapak/${o.id}.webp" alt=""><b>${o.indir ? simge.indir : simge.oyna}${dugme}</b>${dis ? '</a>' : '</button>'}<button class="cik" aria-label="Tam ekrandan çık">${simge.kapat}</button></div>
+    <div class="sahne">${dis ? `<a class="perde" href="${o.adres}"` : '<button class="perde"'} aria-label="${kac(o.ad)}: oyna"><img src="kapak/${o.id}.webp" alt=""><b>${simge.oyna}Oyna</b>${dis ? '</a>' : '</button>'}<button class="cik" aria-label="Tam ekrandan çık">${simge.kapat}</button></div>
     <div class="cubuk"><h1>${kac(o.ad)}</h1>
       <button class="dugme fav" aria-pressed="${fav}">${simge.yildiz}<span>${fav ? 'Favorilerde' : 'Favorilere ekle'}</span></button>
       ${dis ? '' : `<button class="dugme tamEkran">${simge.tam}Tam ekran</button>`}</div>
     <div class="bilgi"><p>${kac(o.ozet)}</p>
       ${o.tuslar ? `<div class="tuslar">${o.tuslar.map(([t, a]) => `<span><kbd>${kac(t)}</kbd>${kac(a)}</span>`).join('')}</div>` : ''}
-      ${o.indir ? '<p>Bu oyun tarayıcıda çalışmıyor. Düğme oyunun resmî indirme sayfasını açar; telefona ve iPad’e kurulmaz.</p>' : ''}
       ${o.not ? `<p>${kac(o.not)}</p>` : ''}
       <p class="kunye">${kunye}${o.yapan ? `<br>Yapan: <a href="${o.kaynak}" target="_blank" rel="noopener">${kac(o.yapan)}</a>` : ''}</p></div>
   </article>${serit('Bunları da dene', benzer.map(x => x.id))}`;
@@ -59,7 +57,9 @@ function oyunCiz(o) {
     const f = document.createElement('iframe');
     f.src = o.adres; f.title = o.ad; f.allowFullscreen = true;
     f.allow = 'fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-write; screen-wake-lock';
-    f.onload = () => f.focus();
+    f.onload = () => { sahne.classList.add('hazir'); f.focus(); };
+    setTimeout(() => sahne.classList.add('hazir'), 2500); // oyunun kendi açılış ekranı görünsün
+    sahne.style.backgroundImage = `url(kapak/${o.id}.webp)`;
     sahne.querySelector('.perde').remove(); sahne.prepend(f);
     sonaYaz();
   };
@@ -69,9 +69,14 @@ function oyunCiz(o) {
     const yedek = () => { sahne.classList.add('tam'); document.body.classList.add('kilit'); };
     if (sahne.requestFullscreen) sahne.requestFullscreen().then(() => sahne.querySelector('iframe').focus(), yedek); else yedek();
   };
-  sahne.querySelector('.perde').onclick = o.indir ? null : dis ? sonaYaz : () => matchMedia('(pointer: coarse)').matches ? tamAc() : baslat();
+  sahne.querySelector('.perde').onclick = dis ? sonaYaz : () => matchMedia('(pointer: coarse)').matches ? tamAc() : baslat();
   sahne.querySelector('.cik').onclick = tamKapat;
   if (!dis) ana.querySelector('.tamEkran').onclick = tamAc;
+  // Oyun sayfası açılınca kendiliğinden başlar; telefonda bütün ekranı kaplar.
+  if (!dis) {
+    baslat();
+    if (matchMedia('(max-width: 759px), (max-height: 500px)').matches) { sahne.classList.add('tam'); document.body.classList.add('kilit'); }
+  }
   ana.querySelector('.fav').onclick = e => {
     const l = oku('fav'), var_ = l.includes(o.id);
     yaz('fav', var_ ? l.filter(i => i !== o.id) : [o.id, ...l]);
@@ -92,10 +97,12 @@ ara.addEventListener('input', () => { if (location.hash.startsWith('#/oyun/')) {
 document.querySelector('.marka').onclick = () => { ara.value = ''; tur = 'Hepsi'; if (!location.hash.startsWith('#/oyun/')) evCiz(); };
 document.getElementById('rastgele').onclick = () => {
   const simdi = location.hash.split('/')[2], dar = matchMedia('(pointer: coarse)').matches;
-  const aday = OYUNLAR.filter(o => o.id !== simdi && !o.indir && (!dar || o.telefon));
+  const aday = OYUNLAR.filter(o => o.id !== simdi && !o.dis && (!dar || o.telefon));
   location.hash = '#/oyun/' + aday[Math.floor(Math.random() * aday.length)].id;
 };
 ana.addEventListener('click', e => {
+  const d = e.target.closest('[data-dis]')?.dataset.dis;
+  if (d) yaz('son', [d, ...oku('son').filter(i => i !== d)].slice(0, 10));
   const t = e.target.closest('[data-tur]');
   if (t) { tur = t.dataset.tur; ara.value = ''; const x = document.querySelector('.turler').scrollLeft; evCiz(); document.querySelector('.turler').scrollLeft = x; ana.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true }); }
   if (e.target.closest('[data-temizle]')) { ara.value = ''; tur = 'Hepsi'; evCiz(); }
