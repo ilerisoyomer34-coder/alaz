@@ -1,5 +1,6 @@
 // ALAZ oyun listesi. Yeni oyun eklemek için bir blok kopyala, kapağını kapak/ klasörüne koy.
 // dis: true olan oyun siteye gömülemez, yeni sekmede açılır.
+// indir: true olan oyun tarayıcıda çalışmaz; düğme resmî indirme sayfasını açar.
 // buyuk: true olan oyun ana sayfada büyük kutuda görünür.
 const GH = 'https://ilerisoyomer34-coder.github.io/';
 window.OYUNLAR = [
@@ -13,7 +14,7 @@ window.OYUNLAR = [
     ozet: 'Açık dünyada serbest sür ya da piste çık. Üç harita, on altı araba, gerçek vites.' },
   { id: 'son-vurus', ad: 'Son Vuruş', tur: 'Spor', telefon: true, adres: GH + 'son-vurus/',
     ozet: 'Penaltı serisi, kupa ve pası parmağınla çizdiğin 50 bölümlük kariyer.' },
-  { id: 'hexgl', ad: 'HexGL', tur: 'Yarış', buyuk: true, telefon: true, adres: 'oyunlar/hexgl/index.html',
+  { id: 'hexgl', ad: 'HexGL', tur: 'Yarış', telefon: true, adres: 'oyunlar/hexgl/index.html',
     ozet: 'Uzay aracıyla nefes kesen hızda üç tur. Duvara değersen yavaşlarsın.',
     tuslar: [['↑', 'gaz'], ['← →', 'dön'], ['A D', 'hava freni']],
     yapan: 'Thibaut Despoulain (BKcore)', kaynak: 'https://github.com/BKcore/HexGL', lisans: 'MIT', not: 'Menü İngilizce. Telefonda önce Controls yazısına dokunup Touch seç.' },
@@ -23,7 +24,7 @@ window.OYUNLAR = [
     ozet: 'Raunt raunt taktik savaş: 12 harita, 6 mod, botlara karşı bomba kurma ve imha.' },
   { id: 'celik-hat', ad: 'Çelik Hat', tur: 'Savaş', telefon: true, cevrimici: true, adres: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/',
     ozet: 'İnönü’den bugüne cepheler. Siperini koru, sonu gelmeyen dalgalara dayan.', yapan: 'tarikkeremoz', kaynak: 'https://oztarikkerem-hash.github.io/Celik-Hat-Oyun/' },
-  { id: 'supertuxkart', ad: 'SuperTuxKart', tur: 'Yarış', buyuk: true, telefon: false, dis: true, adres: 'https://supertuxkart.pages.dev/',
+  { id: 'supertuxkart', ad: 'SuperTuxKart', tur: 'Yarış', telefon: false, dis: true, adres: 'https://supertuxkart.pages.dev/',
     ozet: 'Renkli karting yarışı: hediye kutularını topla, muzlardan kaç, onlarca pistte birinciliği kap.',
     tuslar: [['↑ ↓', 'gaz ve fren'], ['← →', 'dön'], ['Boşluk', 'eşya at'], ['N', 'turbo']],
     yapan: 'SuperTuxKart ekibi, tarayıcı sürümü: ading2210', kaynak: 'https://github.com/ading2210/stk-code/tree/wasm', lisans: 'GPL-3.0', not: 'İlk açılışta en az 120 MB iner, bilgisayarda oyna. Açılan sayfada Start Game düğmesine bas.' },
@@ -43,4 +44,22 @@ window.OYUNLAR = [
     ozet: 'Topu karanlık labirentten çıkar. Her bölümde labirent büyür.',
     tuslar: [['← ↑ ↓ →', 'topu yuvarla'], ['I', 'yardım']],
     yapan: 'wwwtyro', kaynak: 'https://github.com/wwwtyro/Astray', lisans: 'Kamu malı (Unlicense)' },
+  { id: '0-ad', ad: '0 A.D.', tur: 'Strateji', indir: true, adres: 'https://play0ad.com/download/',
+    ozet: 'Antik çağ orduları: şehir kur, asker yetiştir, Roma’dan Pers’e büyük uygarlıkları savaştır.',
+    yapan: 'Wildfire Games', kaynak: 'https://play0ad.com/', lisans: 'GPL-2.0, görseller CC BY-SA 3.0' },
+  { id: 'veloren', ad: 'Veloren', tur: 'Serbest dolaşma', indir: true, adres: 'https://veloren.net/download/',
+    ozet: 'Kocaman bir fantastik dünya. Keşfet, zindanlara gir, canavarlarla savaş, hayvan evcilleştir.',
+    yapan: 'Veloren ekibi', kaynak: 'https://veloren.net/', lisans: 'GPL-3.0' },
+  { id: 'flightgear', ad: 'FlightGear', tur: 'Uçuş', indir: true, adres: 'https://www.flightgear.org/download',
+    ozet: 'Gerçekçi uçuş simülatörü. Kokpite otur, motoru çalıştır, dünyanın havalimanlarından kalk.',
+    yapan: 'FlightGear ekibi', kaynak: 'https://www.flightgear.org/', lisans: 'GPL' },
+  { id: 'unvanquished', ad: 'Unvanquished', tur: 'Savaş', indir: true, adres: 'https://unvanquished.net/download/',
+    ozet: 'İnsanlar ve uzaylılar karşı karşıya. Üssünü kur, güçlen, karşı takımın üssünü yık.',
+    yapan: 'Unvanquished ekibi', kaynak: 'https://unvanquished.net/', lisans: 'Açık kaynak, içerik lisansları farklı' },
+  { id: 'pioneer', ad: 'Pioneer', tur: 'Uçuş', indir: true, cihaz: 'Windows ve Linux', adres: 'https://pioneerspacesim.net/page/download/',
+    ozet: 'Uzay gemine bin, milyonlarca yıldız sistemini gez. Ticaret yap ya da korsan avla.',
+    yapan: 'Pioneer Developers', kaynak: 'https://pioneerspacesim.net/', lisans: 'GPL-3.0, görseller CC BY-SA' },
+  { id: 'red-eclipse', ad: 'Red Eclipse', tur: 'Savaş', indir: true, adres: 'https://redeclipse.net/download',
+    ozet: 'Duvarlarda koşup zıpladığın çok hızlı bir arena savaşı. Kendi haritanı da yapabilirsin.',
+    yapan: 'Quinton Reeves, Lee Salzman', kaynak: 'https://redeclipse.net/', lisans: 'Açık kaynak, içerik lisansları farklı' },
 ];
