@@ -21,13 +21,13 @@ const kutu = (o, buyuk) => `<a class="kutu${buyuk ? ' buyuk' : ''}" href="#/oyun
 const serit = (baslik, idler) => idler.length ? `<h2>${baslik}</h2><div class="serit">${idler.map(i => kutu(bul(i))).join('')}</div>` : '';
 
 function evCiz() {
-  document.title = 'ALAZ | Ücretsiz 3B oyunlar';
+  document.title = 'ALAZ Oyun | Ücretsiz 3B oyunlar';
   const q = kucuk(ara.value.trim());
   const turler = ['Hepsi', ...new Set(OYUNLAR.map(o => o.tur)), 'Telefonda oyna', 'Arkadaşla oyna'];
   const liste = OYUNLAR.filter(o => q ? kucuk(o.ad + ' ' + o.tur + ' ' + o.ozet).includes(q)
     : tur === 'Hepsi' || o.tur === tur || (tur === 'Telefonda oyna' && o.telefon) || (tur === 'Arkadaşla oyna' && o.cevrimici));
   const hepsi = !q && tur === 'Hepsi';
-  ana.innerHTML = `<h1 hidden>ALAZ oyunları</h1><nav class="turler" aria-label="Kategoriler">${turler.map(t => `<button class="tur" data-tur="${t}" aria-pressed="${!q && t === tur}">${t}</button>`).join('')}</nav>`
+  ana.innerHTML = `<h1 class="gizli">ALAZ Oyun: ücretsiz 3B oyunlar</h1><nav class="turler" aria-label="Kategoriler">${turler.map(t => `<button class="tur" data-tur="${t}" aria-pressed="${!q && t === tur}">${t}</button>`).join('')}</nav>`
     + (liste.length ? `<div class="izgara">${liste.map(o => kutu(o, hepsi && o.buyuk)).join('')}</div>`
       : `<div class="bos"><p>“${kac(ara.value.trim())}” için oyun bulunamadı.</p><button class="dugme" data-temizle>Bütün oyunları göster</button></div>`)
     + (hepsi ? serit('Son oynadıkların', oku('son')) + serit('Favorilerin', oku('fav')) : '');

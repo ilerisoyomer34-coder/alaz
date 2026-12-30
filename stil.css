@@ -77,3 +77,5 @@ dialog h2{margin-top:0}
 dialog p{margin-bottom:12px;color:var(--soluk)}
 dialog strong{color:var(--yazi)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tanitim{color:var(--soluk);max-width:52ch;margin:0 auto 8px;text-wrap:balance}
